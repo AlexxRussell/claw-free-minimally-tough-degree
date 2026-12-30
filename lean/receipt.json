@@ -1,0 +1,30 @@
+{
+  "status": "ok",
+  "finished": "2026-12-30T20:41:56Z",
+  "lean": "Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+  "theorems": ["ClawFree.clawfree_min_tough_degree_bounds", "ClawFree.clawfree_min_tough_two_exact", "ClawFree.clawfree_min_tough_eight_le_22", "ClawFree.sharpness_half_integers"],
+  "axioms_allowed": ["propext", "Classical.choice", "Quot.sound"],
+  "flags": "-t0 -j2 -DwarningAsError=true",
+  "leanchecker_fresh_seconds": {
+    "ClawFree.UpperBound": 46,
+    "ClawFree.Sharpness": 45,
+    "AuditClawFree": 46
+  },
+  "sha256": {
+    "ClawFree/Defs.lean": "0429a7fc8df0d9bfc2ee794b835697d7d799f3d707a90c27cab71a6f3e52a8f4",
+    "ClawFree/Sharpness.lean": "6c33e4a5e84ae7cb49a0b2d083a4d123de7d3e9521cc436617f6a7f51fe5460d",
+    "ClawFree/Atom.lean": "da69d8a007efd5e190bac78040e276732bf0813b23c0adf96c6e1287bcfe4c01",
+    "ClawFree/Witness.lean": "39583024f198c0966a5a9e40726d49590555b3b9745db50e090bf1fa377c0444",
+    "ClawFree/UpperBound.lean": "ba714435bedbf983bf5e81dc7d4a8339880d3f61a1a9d7b7f6c91bfb3d65ff5f",
+    "AuditClawFree.lean": "7b62d418c16c6b328b90f1e9d8b2c42f8f94e66eb64719550fbc3db84acf9abb",
+    "build.sh": "e055fa5722afc0fc0dc478ab71e55a86d8ce00775cfd0bba768b96321b026dcf",
+    "crosscheck.sh": "042a6d60c18f606a1a1d85103f0817ee22372fa1f40cee365dc5d4dba46e3526",
+    ".build/ClawFree/Defs.olean": "4a4a06a675c2374a3c0a59d78ba062cb6bc929a16ffc1348e2c75075d3c45ac4",
+    ".build/ClawFree/Sharpness.olean": "1f0f467abaa1770de4fcbca2dd460612263aad4efe7cc25b28a052fbdcaee1cd",
+    ".build/ClawFree/Atom.olean": "e4694117e79a3f11b94f274b80abc2984e6cb082782046f95eda11505ad64eb0",
+    ".build/ClawFree/Witness.olean": "b9f06b75a4941637dba9d6ecac03b75cd97f938b26e1d84db55aa77962265d4c",
+    ".build/ClawFree/UpperBound.olean": "c802eb5111b15da8f4b002915bbef6df75fd12f17997aa9b5fc050fe3b8d7062",
+    ".build/AuditClawFree.olean": "6ba7083b3fdb3fdb0deca81c1d233b563c71dc809d86189f4511b1d210255abf",
+    "axioms.txt": "edd92c2ea3359d8006a9d4a4b118796168d441adbf354001fb8622fb38f49c79"
+  }
+}

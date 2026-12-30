@@ -1,0 +1,35 @@
+{
+  "metadata": {
+    "title": "The Sharp Minimum Degree of Minimally Tough Claw-Free Graphs",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-30",
+    "description": "Exact determination of the sharp minimum-degree range for finite, simple, noncomplete, claw-free, minimally t-tough graphs with t >= 2: 2t <= delta(G) <= ceil(3t) - 2, improving the bound ceil((10t - 5)/3) of Ma, Hu, and Yang (2025) and attained for every half-integer t >= 2. In particular, every minimally 2-tough claw-free graph has minimum degree exactly 4. Formally verified in pure-Std stock Lean v4.37.1 (module mode), leanchecker -v --fresh, and nanoda_bin.",
+    "creators": [
+      {
+        "name": "Russell, Alexander J. D.",
+        "orcid": "0009-0005-1759-4460"
+      }
+    ],
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "version": "1.0.0",
+    "language": "eng",
+    "keywords": [
+      "graph toughness",
+      "minimally tough graphs",
+      "claw-free graphs",
+      "minimum degree",
+      "Kriesell conjecture"
+    ],
+    "notes": "Dual license: CC-BY-4.0 for the manuscript and explanatory text; MIT for original verification code and companion data.",
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/AlexxRussell/claw-free-minimally-tough-degree/releases/tag/v1.0.0",
+        "relation": "isSupplementedBy",
+        "resource_type": "software",
+        "scheme": "url"
+      }
+    ]
+  }
+}

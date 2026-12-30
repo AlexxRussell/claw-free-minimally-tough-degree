@@ -1,0 +1,359 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,left=26mm,right=26mm,top=28mm,bottom=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,microtype,xcolor}
+\definecolor{ink}{HTML}{173858}
+\definecolor{sea}{HTML}{086562}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
+  pdftitle={The Sharp Minimum Degree of Minimally Tough Claw-Free Graphs},
+  pdfauthor={Alexander J. D. Russell},
+  pdfsubject={Sharp minimum degree bounds for minimally t-tough claw-free graphs},
+  pdfkeywords={graph toughness, minimally tough graphs, claw-free graphs, minimum degree, Kriesell conjecture}]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+\title[Minimum Degree of Minimally Tough Claw-Free Graphs]{The Sharp Minimum Degree of Minimally Tough Claw-Free Graphs}
+\author[Alexander J. D. Russell]{Alexander J. D. Russell}
+\thanks{ORCID \href{https://orcid.org/0009-0005-1759-4460}{0009-0005-1759-4460}}
+\date{30 December 2026}
+\subjclass[2020]{05C42, 05C35, 05C07, 05C69}
+\keywords{graph toughness, minimally tough graphs, claw-free graphs, minimum degree, Kriesell conjecture}
+
+\begin{document}
+
+\begin{abstract}
+Let $G$ be a finite, simple, noncomplete, claw-free, minimally $t$-tough graph with $t \ge 2$. We prove that $2t$ is an integer at least $4$ and
+\[
+2t \le \delta(G) \le \lceil 3t \rceil - 2,
+\]
+improving the upper bound $\lceil (10t-5)/3 \rceil$ of Ma, Hu, and Yang (2025). The upper bound is sharp for every half-integer $t \ge 2$, attained by two disjoint cliques of order $\lceil 3t \rceil - 1$ joined by a matching of size $2t$ (a family introduced by Hasanvand in 2025). In particular, every finite, simple, noncomplete, claw-free, minimally $2$-tough graph has minimum degree exactly $4$, establishing the generalized Kriesell conjecture for claw-free graphs at $t = 2$ and showing that $t = 5/2$ is the smallest toughness where it fails in this class.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+All graphs in this paper are finite, simple, and undirected. For a graph $G = (V,E)$ and a subset $F \subseteq V$, we write $N(F)$ for the set of vertices in $V \setminus F$ adjacent to at least one vertex of $F$, $N[x] = N(\{x\}) \cup \{x\}$, $N_U(x) = N(\{x\}) \cap U$, and $\omega(H)$ for the number of connected components of a graph $H$. The vertex connectivity and minimum degree of $G$ are denoted by $\kappa(G)$ and $\delta(G)$, respectively. A graph is \emph{claw-free} if it contains no induced copy of $K_{1,3}$.
+
+For a noncomplete graph $G$, the \emph{toughness} of $G$, introduced by Chv\'atal~\cite{Chvatal1973}, is
+\[
+\tau(G) = \min\Bigl\{ \frac{|S|}{\omega(G-S)} : S \subseteq V,\; \omega(G-S) \ge 2 \Bigr\}.
+\]
+A graph $G$ is \emph{minimally $t$-tough} (Broersma, Engbers, and Trommel~\cite{BET1999}) if $\tau(G) = t$ and $\tau(G - e) < t$ for every edge $e \in E$. Motivated by Mader's theorem that every minimally $k$-connected graph has a vertex of degree $k$, Kriesell conjectured that every minimally $1$-tough graph has a vertex of degree $2$, and Katona, Solt\'esz, and Varga~\cite{KSV2018} proposed the generalized conjecture that every minimally $t$-tough graph has a vertex of degree $\lceil 2t \rceil$. Although both the generalized conjecture~\cite{ZhengSun2024,CLL2024,Hasanvand2025} and Kriesell's original conjecture~\cite{LuoWu2026} have been refuted in general, the degree problem for claw-free graphs exhibits much tighter rigidity.
+
+For claw-free graphs, Katona, Solt\'esz, and Varga~\cite{KSV2018} and Katona and Varga~\cite{KatonaVarga2018} classified minimally $1/2$-tough and minimally $1$-tough graphs, yielding $\delta(G) = 1$ and $\delta(G) = 2$ (cycles of length at least $4$), respectively. Ma, Hu, and Yang~\cite{MHY2025} proved that every minimally $3/2$-tough claw-free graph has minimum degree $3$, and that for every $t \ge 2$, every minimally $t$-tough claw-free graph satisfies
+\[
+\delta(G) \le \Bigl\lceil \frac{10t - 5}{3} \Bigr\rceil.
+\]
+Hasanvand~\cite{Hasanvand2025} subsequently constructed minimally $t$-tough non-regular claw-free graphs whose minimum degree is $\lceil 3t \rceil - 2$ for large $t$, showing that the generalized Kriesell conjecture fails for claw-free graphs. In this paper we close the gap between $\lceil 3t \rceil - 2$ and $\lceil (10t-5)/3 \rceil$ completely.
+
+\begin{theorem}\label{thm:main}
+Let $G$ be a finite, simple, noncomplete, claw-free, minimally $t$-tough graph with $t \ge 2$. Then $k = 2t$ is an integer at least $4$ and
+\[
+2t \le \delta(G) \le \lceil 3t \rceil - 2.
+\]
+Moreover, the upper bound is attained for every half-integer $t \ge 2$.
+\end{theorem}
+
+\begin{corollary}\label{cor:t2}
+Every finite, simple, noncomplete, claw-free, minimally $2$-tough graph has minimum degree exactly $4$. Consequently, the generalized Kriesell conjecture holds for claw-free graphs precisely for $t \in \{1/2, 1, 3/2, 2\}$, and fails at $t = 5/2$ (and every half-integer $t \ge 5/2$).
+\end{corollary}
+
+The proof of Theorem~\ref{thm:main} is entirely elementary and self-contained. It rests on two counting arguments. First, deleting any edge incident to a smallest component $A$ of a minimum cut forces the resulting bridge to form an isolated pair of singletons, because any larger split would mark a vertex inside $A$ against a localized atom property. Second, taking an internal edge $uv$ of $A$ maximizing $|N[u] \cup N[v]|$, we bound the size of the remaining part of $A$ across the other components of the witness until an exact algebraic identity forces equality at a single degenerate configuration.
+
+\section{Parameters, Minimum Cuts, and an Atom Property}\label{sec:cuts}
+
+Set $k = \kappa(G)$. Since $t \ge 2 > 0$, $G$ is connected, and since $G$ is noncomplete, a minimum vertex cut exists. For completeness we recall the Matthews and Sumner identity~\cite{MatthewsSumner1984}: for any separating set $S$ ($\omega(G-S) \ge 2$), each vertex of $S$ has neighbours in at most two components of $G-S$ by claw-freeness, and each component $C$ satisfies $|N(C)| \ge k$ since $N(C) \subseteq S$ separates $C$ from the remaining components. Double counting incidences between $S$ and the components of $G-S$ gives $k\,\omega(G-S) \le 2|S|$, so $\tau(G) \ge k/2$. A minimum cut achieves equality, so $k = 2t \ge 4$ is an integer, and $\delta(G) \ge \kappa(G) = k = 2t$ establishes the lower bound of Theorem~\ref{thm:main}.
+
+Define
+\[
+p = \lceil k/2 \rceil - 1, \qquad d = k + p, \qquad n_0 = d + 1 = k + p + 1.
+\]
+Then $p \ge 1$ and $k \in \{2p+1, 2p+2\}$; when $k$ is odd, $k \ge 5$ and hence $p \ge 2$. Checking both parities gives $d - 1 = k + p - 1 = \lceil 3k/2 \rceil - 2 = \lceil 3t \rceil - 2$: for $k = 2p+2$, both equal $3p+1$; for $k = 2p+1$, both equal $3p$.
+
+To prove the upper bound, assume for contradiction throughout Sections~\ref{sec:cuts}--\ref{sec:cge2} that
+\[
+\delta(G) \ge d.
+\]
+Call a vertex \emph{marked} if it lies in some vertex cut of size $k$. For every cut $S$ of size $k$, each component $C$ of $G-S$ satisfies $N(C) \subseteq S$ and $|N(C)| \ge k$, so $N(C) = S$; since each vertex of $S$ sees at most two components, $\omega(G-S) = 2$.
+
+Choose a smallest component $A$ over all cuts of size $k$, and set
+\[
+T = N(A), \qquad B = V \setminus (A \cup T), \qquad a = |A|.
+\]
+Then $|T| = k$, $G - T$ has exactly two components $A$ and $B$ with no edges between them, and $|B| \ge a$. For any $x \in A$, we have $N[x] \subseteq A \cup T$, so $a + k \ge n_0$, giving $a \ge p + 1$. For every $s \in T$, $s$ has a neighbour $b \in B$ (as $N(B) = T$), so $N_A(s)$ is a clique (two nonadjacent vertices in $N_A(s)$ together with $s$ and $b$ would induce a claw). Moreover $|N_A(s)| \ge 2$: if $N_A(s) = \{x\}$, then $A \setminus \{x\}$ is nonempty (as $a \ge p+1 \ge 2$) and separated from $B \cup \{s\}$ by $(T \setminus \{s\}) \cup \{x\}$ of size $k$, producing a component of size strictly less than $a$, contradicting minimality.
+
+\begin{lemma}[Atom property]\label{lem:atom}
+If $a > k/2$, then no vertex of $A$ is marked.
+\end{lemma}
+
+\begin{proof}
+Suppose for contradiction that a cut $U$ of size $k$ meets $A$. Let $I$ and $J$ be the two components of $G - U$; by minimality of $A$, we have $|I| \ge a$ and $|J| \ge a$.
+
+If $A \subseteq U$ or $B \subseteq U$, let $M \in \{A,B\}$ satisfy $M \subseteq U$ and let $L$ be the other set in $\{A,B\}$. Since $|I \cap T| + |J \cap T| \le |T| = k$, we may assume $|I \cap T| \le k/2$. Because $I \subseteq T \cup L$ and $|I| \ge a > k/2 \ge |I \cap T|$, the set $I \cap L$ is nonempty. Since $L$ and $M$ have no edges between them, $N(I \cap L) \subseteq (I \cap T) \cup (U \setminus M)$, which separates $I \cap L$ from $J$ and has size at most $k/2 + (k - a) < k$, contradicting $\kappa(G) = k$.
+
+Thus both $A \setminus U$ and $B \setminus U$ are nonempty. Suppose $A \cap I \ne \emptyset$ and $B \cap J \ne \emptyset$. Then
+\[
+N(A \cap I) \subseteq (A \cap U) \cup (T \cap U) \cup (T \cap I), \qquad
+N(B \cap J) \subseteq (B \cap U) \cup (T \cap U) \cup (T \cap J).
+\]
+Each of $A \cap I$ and $B \cap J$ is nonempty and disjoint from the other and from its stated boundary, so each boundary has size at least $k$. The sum of the two displayed sizes is $(|A \cap U| + |B \cap U| + |T \cap U|) + (|T \cap U| + |T \cap I| + |T \cap J|) = |U| + |T| = 2k$, so $|N(A \cap I)| = k$. Since $U$ meets $A$, the set $A \cap I$ is a proper nonempty subset of $A$, so any component of $G[A \cap I]$ is a component of $G - N(A \cap I)$ of size less than $a$, contradicting minimality. The symmetric argument rules out $A \cap J \ne \emptyset$ and $B \cap I \ne \emptyset$.
+
+Otherwise all of $A \setminus U$ and $B \setminus U$ lie in a single component, say $I$. Then $J \subseteq T$, so $|T \setminus J| = k - |J| \le k - a < k/2$. Since $|A \cap U| + |B \cap U| \le |U| = k$, choose $L \in \{A,B\}$ with $|L \cap U| \le k/2$. Then $L \cap I = L \setminus U$ is nonempty, separated from $J$ by $(L \cap U) \cup (T \setminus J)$ of size at most $k/2 + (k - a) < k$, again contradicting $\kappa(G) = k$.
+\end{proof}
+
+\section{Edge-Deletion Witnesses}\label{sec:witness}
+
+For any edge $uv \in E$, minimality of $t$ yields a set $S \subseteq V$ such that $\omega((G-uv)-S) \ge 2$ and $2|S| < k\,\omega((G-uv)-S)$. If deleting $uv$ did not increase the component count, then $\omega(G-S) = \omega((G-uv)-S) \ge 2$, so toughness of $G$ would give $2|S| \ge k\,\omega(G-S) = k\,\omega((G-uv)-S)$, contradicting the choice of $S$. Hence $u,v \notin S$, and $uv$ is a bridge of its component in $G-S$. Denote the two resulting sides containing $u$ and $v$ by $U$ and $V$, respectively, and the remaining components by $D_1, \ldots, D_h$ ($h \ge 0$). Then $\omega(G-S) = h+1$, $\omega((G-uv)-S) = h+2$, and
+\begin{equation}\label{eq:Sbound}
+2|S| < k(h+2), \qquad\text{so}\qquad 2|S| \le kh + k + 2p.
+\end{equation}
+The second bound holds because $2|S| \le kh + 2k - 1 = kh + k + 2p$ for $k = 2p+1$, while parity gives $2|S| \le kh + 2k - 2 = kh + k + 2p$ for $k = 2p+2$.
+
+\begin{lemma}[Classification of witnesses]\label{lem:witness}
+For an edge-deletion witness $(S, U, V, D_1, \ldots, D_h)$ of $uv$:
+\begin{enumerate}
+\item[(i)] If $\max(|U|, |V|) \ge 2$, then both $|U| \ge 2$ and $|V| \ge 2$, at least one of $u,v$ is marked, and every vertex of $S$ is marked.
+\item[(ii)] If $U = \{u\}$ and $V = \{v\}$ (a \emph{pair witness}), then $h \ge 1$. Writing $W = N(\{u,v\}) \subseteq S$, $w = |W|$, $Q = \{z \in W : N(z) \cap D_i = \emptyset \text{ for all } i\}$, $q = |Q|$, and $r_i = |N(D_i)| - k \ge 0$, we have
+\begin{equation}\label{eq:pair}
+w + q + \sum_{i=1}^h r_i \le k + 2p.
+\end{equation}
+If equality holds in~\eqref{eq:pair} for $w+q = k+2p$, then every vertex of $W \setminus Q$ is marked. Moreover,
+\begin{equation}\label{eq:WN}
+w > k + p \implies |W \cap N(D_i)| \le k - 1 \quad\text{for every } i.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Define $U' = U \setminus \{u\}$ if $|U| \ge 2$ and $U' = U$ otherwise; define $V'$ similarly. Because $uv$ is the only edge between $U$ and $V$ in $G-S$ and at least one of $u,v$ is excluded, the $h+2$ sets $U', V', D_1, \ldots, D_h$ are nonempty and pairwise have no edges between them. By claw-freeness, each vertex of $S$ sees at most two of these sets, so the total incidence count $\sum |N_S(C)|$ is at most $2|S| \le kh + k + 2p$. We have $|N_S(D_i)| = |N(D_i)| \ge k$; for a remainder such as $U' = U \setminus \{u\}$, $N(U') \subseteq N_S(U') \cup \{u\}$ separates $U'$ from $V$, so $|N_S(U')| \ge k - 1$; and for a retained singleton such as $U' = \{u\}$, $N(u) \subseteq N_S(\{u\}) \cup \{v\}$, so $|N_S(\{u\})| \ge d - 1 = k + p - 1$.
+
+A mixed split (one singleton and one remainder) is impossible because
+\[
+(d - 1) + (k - 1) - (k + 2p) = k - p - 2 \ge 1
+\]
+(equal to $p \ge 1$ when $k = 2p+2$, and to $p-1 \ge 1$ when $k = 2p+1$ with $p \ge 2$). Thus both $|U| \ge 2$ and $|V| \ge 2$. Let $\operatorname{ex}(C) \ge 0$ denote the excess of $|N_S(C)|$ above its lower bound ($k$ for $D_i$, $k-1$ for $U', V'$), and let $\operatorname{def}(s) \ge 0$ be $2$ minus the number of counted sets seen by $s \in S$. By~\eqref{eq:Sbound},
+\[
+\sum_C \operatorname{ex}(C) + \sum_{s \in S} \operatorname{def}(s) \le (k + 2p) - 2(k - 1) = 2p + 2 - k \in \{0, 1\}.
+\]
+Hence at least one of $U', V'$, say $U'$, satisfies $\operatorname{ex}(U') = 0$, so $N(U') = N_S(U') \cup \{u\}$ is a cut of size $k$ and $u$ is marked. For any $s \in S$, we cannot have $\operatorname{def}(s) = 2$. If $\operatorname{def}(s) = 1$, then $s$ sees one counted set $C$ and all excesses vanish, so $\operatorname{ex}(C) = 0$. If $\operatorname{def}(s) = 0$, then $s$ sees two counted sets whose excesses sum to at most $1$, so at least one has excess $0$. In either case $s$ lies in the boundary of size $k$ of that zero-excess set, so $s$ is marked.
+
+(ii) If $h = 0$, then~\eqref{eq:Sbound} gives $|S| < k$, contradicting $|S| \ge |N(u) \setminus \{v\}| \ge d - 1 \ge k$. Thus $h \ge 1$. In $G-S$, the components are $\{u,v\}, D_1, \ldots, D_h$. By claw-freeness, each vertex of $Q$ sees none of the $D_i$, each vertex of $W \setminus Q$ sees at most one $D_i$, and each vertex of $S \setminus W$ sees at most two $D_i$. Therefore
+\[
+kh + \sum_{i=1}^h r_i = \sum_{i=1}^h |N(D_i)| \le (w - q) + 2(|S| - w) = 2|S| - w - q \le kh + k + 2p - w - q,
+\]
+which rearranges to~\eqref{eq:pair}. If $w + q = k + 2p$, then every $r_i = 0$, so each vertex of $W \setminus Q$ lies in some $N(D_i)$ of size $k$ and is marked.
+
+For~\eqref{eq:WN}, if $h = 1$ then~\eqref{eq:Sbound} gives $2w \le 2|S| \le 2k + 2p$, so $w \le k + p$. Thus $w > k + p$ forces $h \ge 2$. Let $Y = W \cap N(D_i)$. If $Y = \emptyset$, the conclusion is immediate. Otherwise every vertex of $Y$ sees both $\{u,v\}$ and $D_i$, so by claw-freeness sees no $D_j$ with $j \ne i$. Hence restoring $Y$ merges precisely $\{u,v\}$ and $D_i$, so $G - (S \setminus Y)$ has exactly $h \ge 2$ components, and toughness gives $2(|S| - |Y|) \ge kh$. Together with $2|S| < kh + 2k$ from~\eqref{eq:Sbound}, this yields $2|Y| < 2k$, so $|Y| \le k - 1$.
+\end{proof}
+
+\section{Exclusion of $a = p+1$ and a Maximal Internal Edge}\label{sec:maximal}
+
+First suppose $a = p+1$. Then every $x \in A$ satisfies $|N[x]| \ge n_0 = a + k = |A \cup T|$, so $N[x] = A \cup T$. For an edge $xs$ with $x \in A$ and $s \in T$, every $y \in A \setminus \{x\}$ sees both $x$ and $s$ and therefore lies in $S$ in any witness for $xs$. If the witness were of type~(i) with $x \in U$ and $s \in V$, then every neighbour of $y$ would lie in $A \cup T \subseteq N[x]$, preventing $y$ from seeing $V'$ or any $D_i$. All $p$ vertices of $A \setminus \{x\}$ would then have deficit at least $1$, exceeding the slack $2p + 2 - k$ (since $p \ge 1 > 0$ for $k = 2p+2$ and $p \ge 2 > 1$ for $k = 2p+1$). Hence $xs$ has a pair witness with $A \setminus \{x\} \subseteq Q$ ($q \ge p$) and $W = (A \setminus \{x\}) \cup (T \setminus \{s\}) \cup N_B(s)$, giving $w = k + p - 1 + |N_B(s)|$. By~\eqref{eq:pair} and $s \in N(B)$, we get $|N_B(s)| = 1$. Since $d_G(s) \ge k + p$ and $|N_A(s)| = p+1$, it follows that $d_{G[T]}(s) \ge k - 2$ for every $s \in T$.
+
+Since $k - 2 \ge 2$, choose an edge $ss'$ in $G[T]$. Every $t'' \in T \setminus \{s,s'\}$ has at least $k-2$ neighbours in $T \setminus \{t''\}$ (of size $k-1$), so $t''$ sees $s$ or $s'$. In a witness for $ss'$, every vertex of $A$ lies in $S$ and no vertex of $A \cup T$ lies in any $D_i$. In a pair witness, $w \ge |A| + |T \setminus \{s,s'\}| + |N_B(s) \cup N_B(s')| \ge (p+1) + (k-2) + 1 = k + p$ and $A \subseteq Q$ ($q \ge p+1$), contradicting~\eqref{eq:pair}. In a type~(i) witness with $s \in U$ and $s' \in V$, no vertex of $A$ sees any $D_i$, and none can see both $U'$ and $V'$ (if $y_1 \in U' \cap T$ and $y_2 \in V' \cap T$, then $y_1$ misses both $s'$ and $y_2$, contradicting $d_{G[T]}(y_1) \ge k-2$). Thus all $p+1$ vertices of $A$ have deficit at least $1$, contradicting slack at most $1$.
+
+Therefore $a \ge p + 2$, which implies $2a \ge 2p + 4 > 2p + 2 \ge k$, so $a > k/2$. By Lemma~\ref{lem:atom}, no vertex of $A$ is marked. Consequently, every edge $xy$ incident to $A$ has a pair witness: if $x,y \in A$, a type~(i) witness marks $x$ or $y$; if $x \in A$ and $y \in T$, any second neighbour $x' \in N_A(y) \setminus \{x\}$ (existing since $|N_A(y)| \ge 2$) belongs to $S$, so a type~(i) witness marks $x' \in A$. Furthermore, $W$ always meets $A$ (by connectedness of $G[A]$ with $a \ge 3$ when $x,y \in A$, or via $x'$ when $x \in A$ and $y \in T$). If $w = k + 2p$, then~\eqref{eq:pair} forces $q = 0$, so $W \setminus Q = W$ contains an unmarked vertex of $A$, contradicting Lemma~\ref{lem:witness}(ii). Hence $w \le k + 2p - 1$, and for every edge $xy$ incident to $A$,
+\begin{equation}\label{eq:edge4}
+|N[x] \cup N[y]| = w + 2 \le k + 2p + 1 = n_0 + p, \qquad |N[x] \setminus N[y]| \le p.
+\end{equation}
+
+Choose an internal edge $uv$ ($u,v \in A$) maximizing $|P|$, where $P = N[u] \cup N[v]$, and write $|P| = n_0 + c$ with $0 \le c \le p$. Then every ordered internal edge $xy$ satisfies
+\begin{equation}\label{eq:diff}
+|N[x] \setminus N[y]| = |N[x] \cup N[y]| - |N[y]| \le c.
+\end{equation}
+We deduce that $\operatorname{diam}(G[A]) \le 2$: if $x_0 x_1 x_2 x_3$ were a shortest path of length $3$ in $G[A]$, then~\eqref{eq:diff} would give $|N[x_0] \setminus N[x_3]| \le 3c$, hence
+\[
+|N[x_0] \cap N[x_3]| \ge n_0 - 3c \ge k + 1 - 2p \ge 2 > 0.
+\]
+Any vertex in $N[x_0] \cap N[x_3]$ cannot be $x_0$ or $x_3$ (nonadjacent), cannot lie in $B$ (since $x_0 \in A$), and cannot lie in $T$ (since $N_A(s)$ is a clique for every $s \in T$), so it lies in $A$ and shortens the path. Therefore any two nonadjacent vertices $x,y \in A$ lie at distance $2$ in $G[A]$, and applying~\eqref{eq:diff} twice shows that they have at least
+\begin{equation}\label{eq:L}
+L := n_0 - 2c = k + p + 1 - 2c \ge p + 2 > p
+\end{equation}
+common neighbours, all contained in $A$.
+
+If $c = 0$, then~\eqref{eq:diff} and connectedness of $G[A]$ imply that all vertices of $A$ share the same closed neighbourhood $A \cup T$, giving $a + k = |P| = n_0 = k + p + 1$ and hence $a = p+1$, a contradiction. Thus $1 \le c \le p$.
+
+\section{The Case $c = 1$}\label{sec:c1}
+
+We first show that $A$ is a clique. Let $x \in A$ have a neighbour $s \in T$. If $y,z \in N_A(x)$ were nonadjacent, then $z \in N[x] \setminus N[y]$ and~\eqref{eq:diff} with $c = 1$ would force $N[x] \setminus N[y] = \{z\}$; since $s \in N[x] \setminus \{z\}$, we would have $y \in N_A(s)$, and symmetrically $z \in N_A(s)$, contradicting that $N_A(s)$ is a clique. Hence $N_A(x)$ is a clique for every $x \in A$ seeing $T$. If such an $x$ were nonadjacent to some $y \in A$, choose $x' \in N_A(s) \setminus \{x\}$ (as $|N_A(s)| \ge 2$). Then $x' \in N_A(x)$ (as $N_A(s)$ is a clique), $x'$ misses $y$ (as $N_A(x')$ is a clique), and $s$ misses $y$. Thus $\{x, x', s\} \subseteq N[x] \setminus N[y]$, contradicting $|N[x] \setminus N[y]| \le 2c = 2$ (as $\operatorname{diam}(G[A]) \le 2$). Therefore $x$ is universal in $A$, and $A = \{x\} \cup N_A(x)$ is a clique.
+
+For each $x \in A$, put $T_x = N_T(x)$, and set $j = n_0 - a$. Because $A$ is a clique, every $T_x$ has size at least $j$, $\bigcup_{x \in A} T_x = T$, and $|T_x \cup T_y| = |N[x] \cup N[y]| - a \le j + 1$ for all distinct $x,y \in A$. Since $a \ge p+2$, we have $j \le k - 1$.
+
+\emph{Subcase $a = p + 2$ ($j = k - 1$).} No edge $xs$ ($x \in A, s \in T$) can satisfy $A \cup T \subseteq N[x] \cup N[s]$: otherwise in its pair witness, $W$ contains $(A \cup T) \setminus \{x,s\}$ (size $k+p$) and $N_B(s)$ (size at least $1$), giving $w \ge k+p+1$, while $A \setminus \{x\} \subseteq Q$ gives $q \ge p+1$, contradicting~\eqref{eq:pair}. Hence no $x \in A$ satisfies $T_x = T$, so $|T_x| = k-1$ and $x$ misses a unique $z \in T$. Moreover $z$ is isolated in $G[T]$, because any neighbour $s \in T$ of $z$ lies in $T_x$ and yields $A \cup T \subseteq N[x] \cup N[s]$. Pick $y \in N_A(z)$. By~\eqref{eq:edge4} on $yz$, $|N_B(z)| \le |N[z] \setminus N[y]| \le p$. Since $x \notin N_A(z)$, we obtain
+\[
+d_G(z) = |N_A(z)| + |N_T(z)| + |N_B(z)| \le (a - 1) + 0 + p = 2p + 1 < k + p = d,
+\]
+a contradiction.
+
+\emph{Subcase $a > p + 2$ ($j \le k - 2$).} Here $j + 1 \le k - 1 < k = |T|$, and $j \ge 1$ since $T \ne \emptyset$. Every $T_x$ has size exactly $j$, because a set $T_x$ of size at least $j+1$ would contain every $T_y$, contradicting $\bigcup_{y \in A} T_y = T$. Choose distinct sets $U = T_{x_1}$ and $V = T_{x_2}$, and put $J = U \cap V$; then $|U \cup V| = j+1$ and $|J| = j-1$ (possibly $J = \emptyset$ when $j = 1$). Since $|U \cup V| < k$, choose $T_y$ containing an element $w_0 \in T \setminus (U \cup V)$. From $|T_y \cup U| \le j+1$ and $|T_y| = |U| = j$, we get $T_y \setminus U = \{w_0\}$, and similarly $T_y \setminus V = \{w_0\}$, so $T_y = J \cup \{w_0\}$. For any other $T_z$, if $T_z \not\subseteq U \cup V$ the same argument yields $J \subseteq T_z$; if $T_z \subseteq U \cup V$ then $w_0 \notin T_z$, so $|T_z \cup T_y| \le j+1$ gives $T_y \setminus T_z = \{w_0\}$ and again $J \subseteq T_z$. Thus every $T_x$ consists of $J$ and a single element of $T \setminus J$.
+
+Pick $s \in T \setminus J$ (nonempty as $|T \setminus J| = k - j + 1 \ge 2$), let $g = |N_A(s)| \ge 2$, and choose $x \in N_A(s)$. Every vertex of $N_A(s)$ has closed neighbourhood $A \cup J \cup \{s\}$. In the pair witness for $xs$, the set $W \cup \{x,s\} = N[x] \cup N[s]$ contains $N[s]$ and the disjoint set $A \setminus N_A(s)$, so $w \ge d_G(s) - 1 + (a - g)$, while $N_A(s) \setminus \{x\} \subseteq Q$ gives $q \ge g - 1$. By~\eqref{eq:pair},
+\[
+k + 2p \ge w + q \ge d_G(s) - 1 + (a - g) + (g - 1) \ge k + p + a - 2,
+\]
+forcing $a \le p + 2$, a contradiction.
+
+\section{The Case $c \ge 2$}\label{sec:cge2}
+
+Here $2 \le c \le p$, so $p \ge 2$. Consider the pair witness for the chosen edge $uv$. We have $P = W \cup \{u,v\}$ and $w = k + p - 1 + c > k + p$, so~\eqref{eq:pair} reads
+\begin{equation}\label{eq:R}
+q + \sum_{i=1}^h r_i \le R := p + 1 - c.
+\end{equation}
+For each component $D_i$, define
+\[
+X_i = W \cap A \cap N(D_i), \qquad x_i = |X_i|, \qquad H_i = D_i \cap N(X_i), \qquad h_i = |H_i|.
+\]
+Each $z \in W \cap A$ is adjacent to $u$ or $v$, so by~\eqref{eq:diff} has at most $c$ neighbours outside $P$. On the other hand, each $y \in D_i \cap A$ is nonadjacent to $u$, so by~\eqref{eq:L} has at least $L$ common neighbours with $u$ in $A$, all lying in $W \cap A \cap N(D_i) = X_i$. Double counting edges between $X_i$ and $D_i \cap A$, and invoking~\eqref{eq:WN}, yields
+\begin{equation}\label{eq:double}
+|D_i \cap A|\,L \le c x_i, \qquad x_i \le k - 1.
+\end{equation}
+
+At most one component $D_i$ meets $A$. Indeed, if $y_i \in D_i \cap A$ and $y_j \in D_j \cap A$ with $i \ne j$, then by~\eqref{eq:L} they share at least $L$ common neighbours, all in $S \setminus W$ (a vertex of $W$ seeing $D_i$, $D_j$, and $\{u,v\}$ would induce a claw). Since $x_i \ge L$ as well, $|N(D_i)| \ge x_i + L \ge 2L$, contradicting $|N(D_i)| \le k + R$ because $2L - k - R = k + p + 1 - 3c \ge (2p+1) + p + 1 - 3p = 2 > 0$.
+
+\begin{lemma}\label{lem:hi}
+For every $i \in \{1, \ldots, h\}$, we have $h_i \ge x_i - r_i$.
+\end{lemma}
+
+\begin{proof}
+If $D_i \setminus H_i$ is nonempty, then $H_i \cup (N(D_i) \setminus X_i)$ separates $D_i \setminus H_i$ from $\{u,v\}$ and has size $h_i + k + r_i - x_i \ge k$, proving the claim.
+
+Suppose instead that $H_i = D_i$ and for contradiction that $h_i < x_i - r_i$ (in particular $h_i < x_i$). Put $b_i = p + 1 - r_i$; by~\eqref{eq:R}, $b_i \ge c \ge 2$. Every $z \in D_i$ satisfies $N[z] \subseteq D_i \cup N(D_i)$ and $|N[z]| \ge n_0 = k + p + 1$, so $h_i \ge b_i$ and $|N(z) \cap X_i| \ge n_0 - (h_i + k + r_i - x_i) = b_i + x_i - h_i$. Since each vertex of $X_i$ has at most $c$ neighbours outside $P$ (hence in $D_i$), double counting edges between $X_i$ and $D_i$ gives
+\[
+0 \ge h_i(b_i + x_i - h_i) - c x_i = (h_i - c)(x_i - h_i) + h_i(b_i - c) \ge 0.
+\]
+Since $x_i - h_i > 0$ and $h_i \ge b_i \ge c \ge 2$, both terms vanish: $h_i = b_i = c$, $r_i = R = p+1-c$, $|D_i \cup N(D_i)| = n_0$, every $z \in D_i$ satisfies $N[z] = D_i \cup N(D_i)$, and every $x \in X_i$ is adjacent to all $c$ vertices of $D_i$, exhausting its allowance of $c$ neighbours outside $P$.
+
+Pick $x \in X_i$ and $z \in D_i$, and consider a pair witness (denoted with primes) for the edge $xz$, which is incident to $A$. By~\eqref{eq:WN}, $|N(D_i) \setminus W| \ge (k + r_i) - (k - 1) = r_i + 1$. These vertices lie outside $P$, so $x$ is nonadjacent to all of them, whereas $z$ is adjacent to all of them. Hence $w' = |N[x] \cup N[z]| - 2 \ge n_0 + r_i - 1 = k + p + r_i$. Every $z' \in D_i \setminus \{z\}$ (of size $c - 1 \ge 1$) is a common neighbour of $x$ and $z$ satisfying $N[z'] = N[z] \subseteq W' \cup \{x,z\}$, so $D_i \setminus \{z\} \subseteq Q'$ and $q' \ge c - 1$. Since $r_i + c = p + 1$, we obtain $w' + q' \ge k + 2p$. By Lemma~\ref{lem:witness}(ii), equality holds with $Q' = D_i \setminus \{z\}$, and every vertex of $W' \setminus Q'$ is marked. Since $x_i > h_i = c$, there exists $x' \in X_i \setminus \{x\}$; then $x'$ sees $z$ (as $X_i \subseteq N(D_i) \subseteq N[z]$) and $x' \notin D_i$, so $x' \in (W' \setminus Q') \cap A$, contradicting that $A$ has no marked vertex.
+\end{proof}
+
+By claw-freeness, the sets $X_i$ partition $(W \cap A) \setminus Q$. The sets $H_i$ are pairwise disjoint subsets of $A \cup T$ (as $X_i \subseteq A$ has no neighbours in $B$) with $H_i \cap T \subseteq T \setminus W$. Moreover $W \subseteq A \cup T$, so $|W \cap A| - |T \setminus W| = |W \cap A| - (|T| - |W \cap T|) = w - k$. Combining Lemma~\ref{lem:hi} and~\eqref{eq:R} yields
+\begin{equation}\label{eq:sumD}
+\sum_{i=1}^h |D_i \cap A|
+\ge \sum_{i=1}^h h_i - |T \setminus W|
+\ge |W \cap A| - q - \sum_{i=1}^h r_i - |T \setminus W|
+\ge w - k - R = 2c - 2.
+\end{equation}
+Since $2c - 2 \ge 2$ and at most one $D_i$ meets $A$, exactly one component $D_i$ meets $A$, and~\eqref{eq:double} with~\eqref{eq:sumD} gives $(2c - 2)L \le c(k - 1)$. Using the algebraic identity
+\[
+(2c - 2)(k + p + 1 - 2c) - c(k - 1) = 2(p - 2) + (c - 2)\bigl(k - 2p - 1 + 4(p - c)\bigr),
+\]
+in which both terms are nonnegative for $2 \le c \le p$ and $k \ge 2p+1$, we deduce that $p = c = 2$ and that equality holds throughout~\eqref{eq:double} and~\eqref{eq:sumD}.
+
+In this final configuration we have $R = 1$, $L = k - 1 = x_i$, and $D_i \cap A = \{z, z'\}$ of size $2$. Both $z$ and $z'$ are adjacent to every vertex of $X_i$, exhausting each vertex of $X_i$'s allowance of $c = 2$ neighbours outside $P$. Since $x_i = k - 1 \ge 4 > 0$, $X_i$ contains an unmarked vertex of $A$, forcing $r_i \ge 1$. By~\eqref{eq:R}, $r_i = 1$, $q = 0$, and $r_j = 0$ for every $j \ne i$. Therefore $W \cap A = X_i$ (no vertex of $A$ can see a component $D_j$ with $r_j = 0$). Every $y \in A \setminus P$ is nonadjacent to $u$, so by~\eqref{eq:L} has at least $L = x_i$ common neighbours with $u$ in $W \cap A = X_i$; since no vertex of $X_i$ has neighbours outside $P \cup \{z,z'\}$, we obtain $A \setminus P = \{z, z'\}$.
+
+No vertex $t_0 \in T \cap W$ is adjacent to $z$, because $t_0$ sees $u$ or $v$ (nonadjacent to $z$) and $N_A(t_0)$ is a clique. No vertex $s \in T \setminus W$ is adjacent to $z$ either: $s \notin P$ misses every vertex of $X_i$ (by the exhausted allowance), so an edge $zs$ would yield $X_i \subseteq N[z] \setminus N[s]$, giving $|N[z] \setminus N[s]| \ge k - 1 \ge 4 > 2 = p$, contrary to~\eqref{eq:edge4}. Hence $N[z] \subseteq X_i \cup \{z, z'\}$, which has size $k + 1 < k + 3 = n_0$, contradicting $\delta(G) \ge n_0 - 1$. This completes the proof of the upper bound in Theorem~\ref{thm:main}.
+
+\section{Sharpness and Computational Verification}\label{sec:sharpness}
+
+For any integer $k \ge 4$, set $p = \lceil k/2 \rceil - 1 \ge 1$ and $n = k + p = \lceil 3k/2 \rceil - 1 > k$. Let $G_k$ be the graph on $2n$ vertices formed by two disjoint cliques $A = \{a_1, \ldots, a_n\}$ and $B = \{b_1, \ldots, b_n\}$ together with the matching $\{a_i b_i : 1 \le i \le k\}$ (the family of Hasanvand~\cite[Theorem~3.1]{Hasanvand2025}, extended here to include $k = 4$).
+
+The graph $G_k$ is finite, simple, connected, and noncomplete ($a_1 b_2 \notin E(G_k)$). Any three vertices include two in the same clique, so $\alpha(G_k) = 2$ and hence $G_k$ is claw-free. Each matched vertex has degree $n$ and each of the $2p \ge 2$ unmatched vertices has degree $n-1$, so $\delta(G_k) = n - 1 = \lceil 3t \rceil - 2$ for $t = k/2$.
+
+Every separating set $S$ must leave vertices in both $A$ and $B$ (since each clique remains connected), so $\omega(G_k - S) = 2$, and $S$ must contain at least one endpoint from each matching edge $a_i b_i$, giving $|S| \ge k$ and $|S|/\omega(G_k - S) \ge k/2$. Choosing $S = \{a_1, \ldots, a_k\}$ attains $k/2$, so $\tau(G_k) = k/2$. For edge criticality:
+\begin{itemize}
+\item Deleting a matching edge $a_i b_i$ ($1 \le i \le k$), the set $S = \{a_j : 1 \le j \le k,\; j \ne i\}$ has size $k - 1$ and separates $A \setminus S$ (containing $a_i, a_n$) from $B$, giving ratio $(k-1)/2 < k/2$.
+\item Deleting a clique edge $a_i a_j$ ($1 \le i < j \le n$), the set $S = (A \setminus \{a_i, a_j\}) \cup (\{b_i, b_j\} \cap \{b_1, \ldots, b_k\})$ has size at most $n$ and leaves three components: $\{a_i\}$, $\{a_j\}$, and the clique $B \setminus S$ of size at least $n - 2 \ge 3$. Thus the ratio is at most $n/3 < k/2$, because $2n = 6p + 4 < 6p + 6 = 3k$ when $k = 2p+2$ and $2n = 6p + 2 < 6p + 3 = 3k$ when $k = 2p+1$. By symmetry between $A$ and $B$, every edge $b_i b_j$ is also critical.
+\end{itemize}
+Hence $G_k$ is minimally $(k/2)$-tough with $\delta(G_k) = \lceil 3(k/2) \rceil - 2$. At $k = 4$ ($t = 2$), $G_4$ has $10$ vertices and minimum degree $4$; at $k = 5$ ($t = 5/2$), $G_5$ has $14$ vertices and minimum degree $6 > \lceil 2t \rceil = 5$. This proves the sharpness claim of Theorem~\ref{thm:main} and Corollary~\ref{cor:t2}.
+
+\begin{table}[ht]
+\centering
+\caption{Exhaustive verification of the extremal graphs $G_4, G_5, G_6$ and the non-minimal claw-free control $C_5[K_2]$.}
+\label{tab:verify}
+\begin{tabular}{@{}lrrrrrl@{}}
+\toprule
+Graph & $t$ & $|V|$ & $|E|$ & $\delta$ & Critical & Deleted toughness values \\
+\midrule
+$G_4$ & $2$ & $10$ & $24$ & $4$ & $24/24$ & $4/3\ (\times 8),\; 3/2\ (\times 4),\; 5/3\ (\times 12)$ \\
+$G_5$ & $5/2$ & $14$ & $47$ & $6$ & $47/47$ & $5/3\ (\times 2),\; 2\ (\times 25),\; 7/3\ (\times 20)$ \\
+$G_6$ & $3$ & $16$ & $62$ & $7$ & $62/62$ & $2\ (\times 2),\; 7/3\ (\times 24),\; 5/2\ (\times 6),\; 8/3\ (\times 30)$ \\
+$C_5[K_2]$ & $2$ & $10$ & $25$ & $5$ & $5/25$ & Not minimally tough \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:verify} summarizes an independent, deterministic Python script (\texttt{verify/check.py}, standard library only) verifying all parameter inequalities and algebraic identities for $4 \le k \le 1000$ and $2 \le c \le p$ ($248{,}502$ pairs), checking the witness ratios for $4 \le k \le 100$, and exhaustively computing $\tau(G)$ and $\tau(G-e)$ for $G_4, G_5, G_6$ and the negative control $C_5[K_2]$ (a $5$-regular claw-free $2$-tough graph whose $20$ cross edges are non-critical).
+
+\section{Formal Verification in Lean 4}\label{sec:lean}
+
+The complete proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:t2}, including both the universal upper bound for all rational $t \ge 2$ and the sharpness family $G_k$ for all integers $k \ge 4$, has been formalized in unmodified stock Lean~4.37.1 (\texttt{module} mode, using only the standard library \texttt{Std} with no Mathlib dependency) under \texttt{lean/}. The development comprises six files totalling $5{,}452$ lines:
+\begin{itemize}\raggedright
+\item \texttt{ClawFree/Defs.lean} ($1{,}036$ lines): simple graphs on \texttt{Fin n}, reachability, connected-component counting, exact rational toughness, minimal toughness, claw-freeness, minimum degree, and the Matthews and Sumner identity;
+\item \texttt{ClawFree/Atom.lean} ($778$ lines): minimum cuts, the clique and second-neighbour properties on $T$, and Lemma~\ref{lem:atom};
+\item \texttt{ClawFree/Witness.lean} ($857$ lines): edge-deletion witnesses and Lemma~\ref{lem:witness};
+\item \texttt{ClawFree/UpperBound.lean} ($2{,}175$ lines): Sections~\ref{sec:maximal}--\ref{sec:cge2} and the main theorems \texttt{clawfree\_min\_tough\_degree\_bounds}, \texttt{clawfree\_min\_tough\_two\_exact}, and \texttt{clawfree\_min\_tough\_eight\_le\_22};
+\item \texttt{ClawFree/Sharpness.lean} ($506$ lines): the family $G_k$ and \texttt{sharpness\_half\_integers};
+\item \texttt{AuditClawFree.lean} ($100$ lines): unfolded specifications (\texttt{audit\_main\_bounds\_unfolded}, \texttt{audit\_sharpness\_unfolded}), corollaries at $t = 2$ and $t = 8$, and non-vacuity checks on $G_4$ ($10$ vertices, $\tau = 2$, $\delta = 4$), $G_5$ ($14$ vertices, $\tau = 5/2$, $\delta = 6$), and $G_{16}$ ($46$ vertices, $\tau = 8$, $\delta = 22$).
+\end{itemize}
+All modules compile cleanly under \texttt{-t0 -j2 -DwarningAsError=true} with zero \texttt{sorry}, \texttt{admit}, \texttt{native\_decide}, or \texttt{set\_option} directives. All $11$ exported theorems depend strictly on the three standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. Independent replay via \texttt{leanchecker -v --fresh} passed on \texttt{ClawFree.UpperBound} ($46\,\mathrm{s}$), \texttt{ClawFree.Sharpness} ($45\,\mathrm{s}$), and \texttt{AuditClawFree} ($46\,\mathrm{s}$), and the independent kernel \texttt{nanoda\_bin} checked $3{,}580$ declarations with zero errors. Bridging the self-contained \texttt{Fin n} graph predicate to Mathlib's \texttt{SimpleGraph} API is routine and lies outside the standalone Mathlib-free build.
+
+\section*{Acknowledgements and Use of Automated Tools}
+
+Automated reasoning tools and large language models were used to assist with proof search, computational verification, manuscript preparation, and formalization.
+All mathematical definitions, arguments, and statements remain the sole responsibility of the author.
+Every formalized theorem was independently verified by the unmodified stock Lean~4.37.1 kernel, \texttt{leanchecker -v --fresh}, and \texttt{nanoda\_bin} using only the standard axioms, and all finite checks in Table~\ref{tab:verify} were executed deterministically by \texttt{verify/check.py}.
+
+\begin{thebibliography}{9}
+
+\bibitem{BET1999}
+H.~Broersma, E.~Engbers, and H.~Trommel,
+\emph{Various results on the toughness of graphs},
+Networks \textbf{33} (1999), 233--238.
+
+\bibitem{CLL2024}
+K.~Cheng, C.~Li, and F.~Liu,
+\emph{Constructions of minimally $t$-tough regular graphs},
+arXiv:2412.12659 (2024).
+
+\bibitem{Chvatal1973}
+V.~Chv\'atal,
+\emph{Tough graphs and Hamiltonian circuits},
+Discrete Math.\ \textbf{5} (1973), 215--228.
+
+\bibitem{Hasanvand2025}
+M.~Hasanvand,
+\emph{On the existence of minimally tough graphs having large minimum degrees},
+arXiv:2505.08131 (2025).
+
+\bibitem{KSV2018}
+G.~Y.~Katona, D.~Solt\'esz, and K.~Varga,
+\emph{Properties of minimally $t$-tough graphs},
+Discrete Math.\ \textbf{341} (2018), 221--231.
+
+\bibitem{KatonaVarga2018}
+G.~Y.~Katona and K.~Varga,
+\emph{Minimally toughness in special graph classes},
+Electronic Notes in Discrete Mathematics \textbf{68} (2018), 243--248.
+
+\bibitem{LuoWu2026}
+L.~Luo and B.~Wu,
+\emph{Minimally $1$-tough graphs of minimum degree three},
+arXiv:2612.38255 (2026).
+
+\bibitem{MHY2025}
+H.~Ma, X.~Hu, and W.~Yang,
+\emph{On the minimum degree of minimally $t$-tough, claw-free graphs},
+J.\ Graph Theory \textbf{110} (2025), no.~3, 366--373 (arXiv:2311.08634).
+
+\bibitem{MatthewsSumner1984}
+M.~M.~Matthews and D.~P.~Sumner,
+\emph{Hamiltonian results in $K_{1,3}$-free graphs},
+J.\ Graph Theory \textbf{8} (1984), 139--146.
+
+\bibitem{ZhengSun2024}
+W.~Zheng and L.~Sun,
+\emph{On the minimum degree of minimally $t$-tough graphs},
+Discrete Math.\ \textbf{347} (2024), 113982.
+
+\end{thebibliography}
+
+\end{document}

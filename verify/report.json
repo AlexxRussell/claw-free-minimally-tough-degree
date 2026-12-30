@@ -1,0 +1,85 @@
+{
+  "arithmetic": {
+    "c_pairs_checked": 248502,
+    "k_range": [
+      4,
+      1000
+    ]
+  },
+  "exact_examples": [
+    {
+      "claw_free": true,
+      "critical_edges": 24,
+      "deletion_histogram": {
+        "3/2": 4,
+        "4/3": 8,
+        "5/3": 12
+      },
+      "edges": 24,
+      "k": 4,
+      "max_deg": 5,
+      "min_deg": 4,
+      "minimally_tough": true,
+      "t": "2",
+      "total_edges": 24,
+      "toughness": "2",
+      "vertices": 10
+    },
+    {
+      "claw_free": true,
+      "critical_edges": 47,
+      "deletion_histogram": {
+        "2": 25,
+        "5/3": 2,
+        "7/3": 20
+      },
+      "edges": 47,
+      "k": 5,
+      "max_deg": 7,
+      "min_deg": 6,
+      "minimally_tough": true,
+      "t": "5/2",
+      "total_edges": 47,
+      "toughness": "5/2",
+      "vertices": 14
+    },
+    {
+      "claw_free": true,
+      "critical_edges": 62,
+      "deletion_histogram": {
+        "2": 2,
+        "5/2": 6,
+        "7/3": 24,
+        "8/3": 30
+      },
+      "edges": 62,
+      "k": 6,
+      "max_deg": 8,
+      "min_deg": 7,
+      "minimally_tough": true,
+      "t": "3",
+      "total_edges": 62,
+      "toughness": "3",
+      "vertices": 16
+    }
+  ],
+  "negative_control": {
+    "claw_free": true,
+    "critical_edges": 5,
+    "degree": 5,
+    "edges": 25,
+    "minimally_tough": false,
+    "name": "C5[K2]",
+    "toughness": "2",
+    "vertices": 10
+  },
+  "sharp_witness_ratios": {
+    "checked": 97,
+    "k_range": [
+      4,
+      100
+    ]
+  },
+  "status": "PASS",
+  "theorem": "2t <= delta(G) <= ceil(3t) - 2 for noncomplete claw-free minimally t-tough G (t >= 2)"
+}
